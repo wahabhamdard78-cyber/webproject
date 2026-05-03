@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Product</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 1.5s infinite',
+                        'shine': 'shine 2s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translateY(0px)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-12px)'
+                            },
+                        },
+                        shine: {
+                            '0%': {
+                                backgroundPosition: '-200% 0'
+                            },
+                            '100%': {
+                                backgroundPosition: '200% 0'
+                            },
+                        },
+                        'gradient-x': {
+                            '0%': {
+                                backgroundPosition: '0% 50%'
+                            },
+                            '100%': {
+                                backgroundPosition: '100% 50%'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Noise texture overlay */
+        
+        .noise-overlay::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Input focus glow effect */
+        
+        .input-glow:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15), 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        /* Button shine effect */
+        
+        .btn-shine {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 200% 100%;
+        }
+        /* Smooth transitions for all interactive elements */
+        
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-[#0a0a0f] text-white min-h-screen flex items-center justify-center p-4 overflow-hidden noise-overlay relative">
+
+    <!-- Animated Mesh Gradient Background -->
+    <div class="fixed inset-0 -z-20">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0f0f1a] via-[#1a1a2e] to-[#16213e]"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#6366f1]/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#8b5cf6]/20 rounded-full blur-3xl animate-float-delayed"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#06b6d4]/10 rounded-full blur-3xl animate-pulse-slow"></div>
+
+        <!-- Animated gradient lines -->
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#6366f1] to-transparent animate-gradient-x"></div>
+            <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#8b5cf6] to-transparent animate-gradient-x" style="animation-delay: -4s"></div>
+        </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="relative z-10 w-full max-w-md">
+
+        <!-- Glowing border effect -->
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#06b6d4] rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500 animate-pulse-slow"></div>
+
+        <div class="relative bg-[#13131f]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 shadow-2xl shadow-black/50">
+
+            <!-- Header with Icon -->
+            <div class="text-center mb-10">
+                <div class="relative inline-block mb-5">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#6366f1] to-[#06b6d4] rounded-2xl blur-lg opacity-50 animate-pulse"></div>
+                    <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#6366f1] via-[#8b5cf6] to-[#06b6d4] flex items-center justify-center shadow-lg shadow-[#6366f1]/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-white via-[#e2e8f0] to-[#94a3b8] bg-clip-text text-transparent mb-2">
+                    Create Product
+                </h1>
+                <p class="text-[#94a3b8] text-sm">Add your next bestseller to the catalog</p>
+            </div>
+
+            <!-- Form - LOGIC UNCHANGED 🚨 -->
+            <form action="/products" method="POST" class="space-y-6" novalidate>
+
+                <!-- Product Name -->
+                <div class="space-y-2">
+                    <label for="name" class="block text-sm font-medium text-[#cbd5e1] ml-1">Product Name</label>
+                    <div class="relative group">
+                        <input type="text" name="name" id="name" placeholder=" " class="input-glow w-full px-5 py-4 rounded-2xl bg-[#1e1e2e]/60 border border-white/10 
+                                   text-white placeholder-transparent peer smooth-transition
+                                   focus:border-[#6366f1] focus:bg-[#1e1e2e]/80 focus:outline-none" required>
+                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#64748b] text-sm peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-3 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-[#6366f1] smooth-transition pointer-events-none">
+                            e.g. Wireless Earbuds Pro
+                        </span>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 peer-focus:opacity-100 smooth-transition">
+                            <svg class="w-5 h-5 text-[#6366f1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price & Category Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label for="price" class="block text-sm font-medium text-[#cbd5e1] ml-1">Price</label>
+                        <div class="relative group">
+                            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#64748b]">$</span>
+                            <input type="number" name="price" id="price" placeholder=" " step="0.01" min="0" class="input-glow w-full pl-8 pr-5 py-4 rounded-2xl bg-[#1e1e2e]/60 border border-white/10 
+                                       text-white placeholder-transparent peer smooth-transition
+                                       focus:border-[#6366f1] focus:bg-[#1e1e2e]/80 focus:outline-none" required>
+                            <span class="absolute left-8 top-1/2 -translate-y-1/2 text-[#64748b] text-sm peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-3 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-[#6366f1] smooth-transition pointer-events-none">
+                                0.00
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="category" class="block text-sm font-medium text-[#cbd5e1] ml-1">Category</label>
+                        <div class="relative group">
+                            <input type="text" name="category" id="category" placeholder=" " class="input-glow w-full px-5 py-4 rounded-2xl bg-[#1e1e2e]/60 border border-white/10 
+                                       text-white placeholder-transparent peer smooth-transition
+                                       focus:border-[#8b5cf6] focus:bg-[#1e1e2e]/80 focus:outline-none" required>
+                            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#64748b] text-sm peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-3 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-[#8b5cf6] smooth-transition pointer-events-none">
+                                Electronics
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock -->
+                <div class="space-y-2">
+                    <label for="stock" class="block text-sm font-medium text-[#cbd5e1] ml-1">Stock Quantity</label>
+                    <div class="relative group">
+                        <input type="number" name="stock" id="stock" placeholder=" " min="0" class="input-glow w-full px-5 py-4 rounded-2xl bg-[#1e1e2e]/60 border border-white/10 
+                                   text-white placeholder-transparent peer smooth-transition
+                                   focus:border-[#06b6d4] focus:bg-[#1e1e2e]/80 focus:outline-none" required>
+                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#64748b] text-sm peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-3 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-[#06b6d4] smooth-transition pointer-events-none">
+                            Available units
+                        </span>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#64748b]">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image URL (Optional) -->
+                <div class="space-y-2">
+                    <label for="image" class="block text-sm font-medium text-[#cbd5e1] ml-1">
+                        Image URL <span class="text-[#64748b] font-normal">(optional)</span>
+                    </label>
+                    <div class="relative group">
+                        <input type="text" name="image" id="image" placeholder=" " class="input-glow w-full px-5 py-4 rounded-2xl bg-[#1e1e2e]/60 border border-white/10 
+                                   text-white placeholder-transparent peer smooth-transition
+                                   focus:border-[#f472b6] focus:bg-[#1e1e2e]/80 focus:outline-none">
+                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#64748b] text-sm peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:top-3 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-[#f472b6] smooth-transition pointer-events-none">
+                            https://cdn.example.com/product.jpg
+                        </span>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#64748b] group-hover:text-[#f472b6] smooth-transition">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button with Shine Effect -->
+                <button type="submit" class="group relative w-full mt-4 overflow-hidden rounded-2xl smooth-transition">
+                    <!-- Glow effect -->
+                    <div class="absolute -inset-px bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#06b6d4] opacity-0 group-hover:opacity-100 blur transition duration-500"></div>
+                    
+                    <!-- Button content -->
+                    <div class="relative bg-gradient-to-r from-[#6366f1] via-[#7c3aed] to-[#06b6d4] text-white font-semibold py-4 px-6 rounded-2xl 
+                              flex items-center justify-center gap-3 smooth-transition
+                              group-hover:shadow-lg group-hover:shadow-[#6366f1]/40 active:scale-[0.98]">
+                        
+                        <!-- Shine animation -->
+                        <div class="btn-shine absolute inset-0 rounded-2xl"></div>
+                        
+                        <span class="relative z-10 flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 smooth-transition group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                            Save Product
+                        </span>
+                    </div>
+                </button>
+
+            </form>
+
+            <!-- Footer Link -->
+            <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                <a href="#" class="inline-flex items-center gap-2 text-sm text-[#94a3b8] hover:text-white smooth-transition group">
+                    <svg class="w-4 h-4 smooth-transition group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg> Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Decorative corner accents -->
+        <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-[#6366f1]/50 rounded-tl-lg"></div>
+        <div class="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-[#8b5cf6]/50 rounded-tr-lg"></div>
+        <div class="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-[#06b6d4]/50 rounded-bl-lg"></div>
+        <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#f472b6]/50 rounded-br-lg"></div>
+
+    </div>
+
+    <!-- Floating particles (subtle) -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute top-1/5 left-1/4 w-1.5 h-1.5 bg-[#6366f1]/60 rounded-full animate-float blur-[1px]"></div>
+        <div class="absolute top-2/3 right-1/3 w-2 h-2 bg-[#8b5cf6]/50 rounded-full animate-float-delayed blur-[1px]"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-1 h-1 bg-[#06b6d4]/70 rounded-full animate-float blur-[0.5px]"></div>
+        <div class="absolute top-1/3 right-1/4 w-1.5 h-1.5 bg-[#f472b6]/40 rounded-full animate-float-delayed blur-[1px]"></div>
+    </div>
+
+</body>
+
+</html>

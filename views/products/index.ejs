@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 1.5s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite alternate',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translateY(0px)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-10px)'
+                            },
+                        },
+                        'gradient-x': {
+                            '0%': {
+                                backgroundPosition: '0% 50%'
+                            },
+                            '100%': {
+                                backgroundPosition: '100% 50%'
+                            },
+                        },
+                        shimmer: {
+                            '0%': {
+                                backgroundPosition: '-200% 0'
+                            },
+                            '100%': {
+                                backgroundPosition: '200% 0'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+         ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        
+        .noise-overlay::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .row-hover:hover {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08), rgba(6, 182, 212, 0.08));
+            transform: translateX(4px);
+        }
+        
+        .btn-shine {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            background-size: 200% 100%;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-[#0a0a0f] text-white min-h-screen overflow-x-hidden noise-overlay relative">
+
+    <!-- Animated Mesh Background -->
+    <div class="fixed inset-0 -z-20">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0f] via-[#13131f] to-[#1a1a2e]"></div>
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-[#6366f1]/15 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-[#8b5cf6]/15 rounded-full blur-3xl animate-float-delayed"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#06b6d4]/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-[#6366f1]/50 to-transparent animate-gradient-x"></div>
+            <div class="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-[#06b6d4]/50 to-transparent animate-gradient-x" style="animation-delay: -4s"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-7xl mx-auto p-4 md:p-8">
+
+        <!-- Header Section -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#6366f1] to-[#06b6d4] rounded-xl blur-lg opacity-40"></div>
+                        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366f1] to-[#06b6d4] flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-white via-[#e2e8f0] to-[#94a3b8] bg-clip-text text-transparent">
+                        Products Dashboard
+                    </h1>
+                </div>
+                <p class="text-[#94a3b8] text-sm">Manage your inventory with ease</p>
+            </div>
+
+            <a href="/products/create" class="group relative inline-flex items-center gap-2 px-5 py-3 rounded-2xl overflow-hidden smooth-transition">
+                <div class="absolute -inset-px bg-gradient-to-r from-[#6366f1] via-[#8b5cf6] to-[#06b6d4] opacity-0 group-hover:opacity-100 blur transition duration-500"></div>
+                <div class="relative bg-gradient-to-r from-[#6366f1] to-[#06b6d4] text-white font-medium px-5 py-3 rounded-2xl flex items-center gap-2 smooth-transition group-hover:shadow-lg group-hover:shadow-[#6366f1]/30 active:scale-[0.98]">
+                    <div class="btn-shine absolute inset-0 rounded-2xl"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 smooth-transition group-hover:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg> Add Product
+                </div>
+            </a>
+        </div>
+
+        <!-- Content Area - LOGIC PRESERVED 🚨 -->
+        <% if (!products || products.length === 0) { %>
+
+            <!-- Empty State -->
+            <div class="relative bg-[#13131f]/60 backdrop-blur-xl border border-white/10 rounded-3xl p-12 text-center smooth-transition hover:border-[#6366f1]/30">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#6366f1]/20 to-[#06b6d4]/20 mb-6 mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-[#94a3b8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">No products found</h3>
+                <p class="text-[#94a3b8] mb-6 max-w-sm mx-auto">Start building your catalog by adding your first product. It only takes a moment!</p>
+                <a href="/products/create" class="inline-flex items-center gap-2 text-[#6366f1] hover:text-[#8b5cf6] font-medium smooth-transition group">
+                    Create your first product
+                    <svg class="w-4 h-4 smooth-transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <% } else { %>
+
+                <!-- Products Table -->
+                <div class="relative bg-[#13131f]/60 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden smooth-transition hover:border-[#6366f1]/20">
+
+                    <!-- Table Header Glow -->
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6366f1]/50 to-transparent"></div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-white/10">
+                                    <th class="text-left py-4 px-6 text-sm font-semibold text-[#94a3b8] uppercase tracking-wider">Product</th>
+                                    <th class="text-left py-4 px-6 text-sm font-semibold text-[#94a3b8] uppercase tracking-wider">Price</th>
+                                    <th class="text-left py-4 px-6 text-sm font-semibold text-[#94a3b8] uppercase tracking-wider">Category</th>
+                                    <th class="text-left py-4 px-6 text-sm font-semibold text-[#94a3b8] uppercase tracking-wider">Stock</th>
+                                    <th class="text-right py-4 px-6 text-sm font-semibold text-[#94a3b8] uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5">
+
+                                <% products.forEach(p => { %>
+                                    <tr class="row-hover smooth-transition group">
+
+                                        <!-- Product Name -->
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1e1e2e] to-[#2a2a3e] flex items-center justify-center border border-white/10">
+                                                    <% if (p.image) { %>
+                                                        <img src="<%= p.image %>" alt="<%= p.name %>" class="w-full h-full rounded-xl object-cover">
+                                                        <% } else { %>
+                                                            <svg class="w-5 h-5 text-[#64748b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                    </svg>
+                                                            <% } %>
+                                                </div>
+                                                <span class="font-medium text-white"><%= p.name || 'No Name' %></span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Price -->
+                                        <td class="py-4 px-6">
+                                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1e1e2e] border border-white/10 text-sm font-medium text-[#22c55e]">
+                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            $<%= p.price || 0 %>
+                                        </span>
+                                        </td>
+
+                                        <!-- Category -->
+                                        <td class="py-4 px-6">
+                                            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/30">
+                                            <%= p.category || 'N/A' %>
+                                        </span>
+                                        </td>
+
+                                        <!-- Stock -->
+                                        <td class="py-4 px-6">
+                                            <% const stock = p.stock || 0; %>
+                                                <% if (stock > 10) { %>
+                                                    <span class="inline-flex items-center gap-1.5 text-sm text-[#22c55e]">
+                                                <span class="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse"></span>
+                                                    <%= stock %> in stock
+                                                        </span>
+                                                        <% } else if (stock > 0) { %>
+                                                            <span class="inline-flex items-center gap-1.5 text-sm text-[#f59e0b]">
+                                                <span class="w-2 h-2 rounded-full bg-[#f59e0b] animate-pulse"></span> Low:
+                                                            <%= stock %>
+                                                                </span>
+                                                                <% } else { %>
+                                                                    <span class="inline-flex items-center gap-1.5 text-sm text-[#ef4444]">
+                                                <span class="w-2 h-2 rounded-full bg-[#ef4444] animate-pulse"></span> Out of stock
+                                                                    </span>
+                                                                    <% } %>
+                                        </td>
+
+                                        <!-- Actions -->
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center justify-end gap-2">
+
+                                                <!-- Edit Button -->
+                                                <a href="/products/edit/<%= p._id %>" class="group relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#1e1e2e] border border-white/10 text-[#fbbf24] hover:border-[#fbbf24]/50 smooth-transition">
+                                                    <div class="absolute inset-0 bg-[#fbbf24]/10 rounded-xl opacity-0 group-hover:opacity-100 smooth-transition"></div>
+                                                    <svg class="w-4 h-4 relative z-10 smooth-transition group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                                </a>
+
+                                                <!-- Delete Form -->
+                                                <form action="/products/<%= p._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete?')" class="inline">
+                                                    <button type="submit" class="group relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#1e1e2e] border border-white/10 text-[#ef4444] hover:border-[#ef4444]/50 smooth-transition">
+                                                    <div class="absolute inset-0 bg-[#ef4444]/10 rounded-xl opacity-0 group-hover:opacity-100 smooth-transition"></div>
+                                                    <svg class="w-4 h-4 relative z-10 smooth-transition group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                    </svg>
+                                                </button>
+                                                </form>
+
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                    <% }) %>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Footer Glow -->
+                    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#06b6d4]/50 to-transparent"></div>
+                </div>
+
+                <!-- Optional: Pagination UI (visual only - no logic change) -->
+                <div class="mt-6 flex items-center justify-between text-sm text-[#94a3b8]">
+                    <span>Showing <strong class="text-white"><%= products.length %></strong> products</span>
+                    <div class="flex items-center gap-1">
+                        <button class="px-3 py-1.5 rounded-lg bg-[#1e1e2e] border border-white/10 text-[#64748b] cursor-not-allowed" disabled>← Prev</button>
+                        <button class="px-3 py-1.5 rounded-lg bg-[#6366f1] text-white font-medium">1</button>
+                        <button class="px-3 py-1.5 rounded-lg bg-[#1e1e2e] border border-white/10 hover:border-[#6366f1]/50 smooth-transition">2</button>
+                        <button class="px-3 py-1.5 rounded-lg bg-[#1e1e2e] border border-white/10 hover:border-[#6366f1]/50 smooth-transition">3</button>
+                        <button class="px-3 py-1.5 rounded-lg bg-[#1e1e2e] border border-white/10 hover:border-[#6366f1]/50 smooth-transition">Next →</button>
+                    </div>
+                </div>
+
+                <% } %>
+
+    </div>
+
+    <!-- Floating Decorative Elements -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute top-1/5 left-1/4 w-2 h-2 bg-[#6366f1]/60 rounded-full animate-float blur-[2px]"></div>
+        <div class="absolute top-2/3 right-1/3 w-1.5 h-1.5 bg-[#8b5cf6]/50 rounded-full animate-float-delayed blur-[1px]"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-1 h-1 bg-[#06b6d4]/70 rounded-full animate-float blur-[1px]"></div>
+        <div class="absolute top-1/3 right-1/4 w-2 h-2 bg-[#f472b6]/40 rounded-full animate-float-delayed blur-[2px]"></div>
+    </div>
+
+</body>
+
+</html>
